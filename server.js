@@ -2662,6 +2662,8 @@ app.get('/api/config', (_req, res) => {
     paymentProvider: 'daraja',
     commerceConfigured: hasSupabaseCommerceAccess(),
     commerceAdminConfigured: hasSupabaseAdmin(),
+    supabaseUrl: SUPABASE_URL || null,
+    supabasePublishableKey: SUPABASE_PUBLISHABLE_KEY || null,
     darajaConfigured: hasDarajaCredentials(),
     darajaEnvironment: DARAJA_ENVIRONMENT,
     callbackUrl: CALLBACK_URL,

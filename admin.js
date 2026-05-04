@@ -1,5 +1,5 @@
 (function () {
-  const supabase = window.supabaseClient;
+  let supabase = null;
   const helpers = window.JengoSupabase || {};
   const PAGE_SIZE = 10;
   const STORAGE_BUCKET = 'product-images';
@@ -137,6 +137,15 @@
     cacheDom();
     bindCoreEvents();
     setLoader(true, 'Checking admin access...');
+
+    try {
+      supabase = window.supabaseClient || await (helpers.ready || helpers.getClient?.());
+    } catch (error) {
+      console.error('Admin bootstrap error:', error);
+      showToast(error.message || 'Could not load the admin configuration.', 'error');
+      setLoader(false);
+      return;
+    }
 
     const hasAccess = await guardAdminAccess();
     if (!hasAccess) {

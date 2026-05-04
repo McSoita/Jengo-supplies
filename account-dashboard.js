@@ -777,6 +777,13 @@
   }
 
   async function bootstrap() {
+    try {
+      await (window.JengoSupabase?.ready || window.JengoSupabase?.getClient?.());
+    } catch (error) {
+      console.error('Account bootstrap error:', error);
+      return;
+    }
+
     cacheDom();
     bindSectionNav();
     applyTheme(getInitialTheme(), false);

@@ -1,16 +1,56 @@
-const SUPABASE_URL = 'https://iagpnwfqsuxbimooqrtr.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_1yzXdjcBKIK0Wh3hM0G8AA_xEmPSizK';
 const LEGACY_ALIAS_DOMAIN = 'jengosupplies.local';
 const API_BASE_STORAGE_KEY = 'jengo_api_base_url';
+let supabaseClient = window.supabaseClient || null;
+let supabaseReadyPromise = null;
 
-const supabaseClient = window.supabaseClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: true
+async function fetchPublicSupabaseConfig() {
+  const response = await fetch(buildApiUrl('/api/config'));
+  const payload = await response.json().catch(() => ({}));
+
+  if (!response.ok || payload.ok === false) {
+    throw new Error(payload.message || 'Could not load site configuration.');
   }
-});
-window.supabaseClient = supabaseClient;
+
+  if (!payload.supabaseUrl || !payload.supabasePublishableKey) {
+    throw new Error('Supabase public configuration is missing from the server environment.');
+  }
+
+  return payload;
+}
+
+async function ensureSupabaseClient() {
+  if (window.supabaseClient) {
+    supabaseClient = window.supabaseClient;
+    return supabaseClient;
+  }
+
+  if (!supabaseReadyPromise) {
+    supabaseReadyPromise = (async () => {
+      const payload = await fetchPublicSupabaseConfig();
+      supabaseClient = window.supabase.createClient(payload.supabaseUrl, payload.supabasePublishableKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      });
+      window.supabaseClient = supabaseClient;
+
+      if (window.JengoSupabase) {
+        window.JengoSupabase.supabase = supabaseClient;
+      }
+
+      return supabaseClient;
+    })().catch((error) => {
+      supabaseReadyPromise = null;
+      throw error;
+    });
+  }
+
+  return supabaseReadyPromise;
+}
+
+supabaseReadyPromise = ensureSupabaseClient();
 
 if (!window.CartManager) {
   window.CartManager = {
@@ -1050,6 +1090,8 @@ function initGlobalSearch() {
 
 window.JengoSupabase = {
   supabase: supabaseClient,
+  ready: supabaseReadyPromise,
+  getClient: ensureSupabaseClient,
   normalizePhone,
   isKenyanPhone,
   buildLegacyAliasEmail,
@@ -1072,13 +1114,21 @@ window.JengoSupabase = {
 
 document.addEventListener('DOMContentLoaded', async () => {
   window.CartManager.updateCounter();
+  initGlobalSearch();
+
+  try {
+    await ensureSupabaseClient();
+  } catch (error) {
+    console.error('Supabase bootstrap error:', error);
+    return;
+  }
+
   const sessionState = await enforceActiveSession();
   if (sessionState.blocked && getCurrentPageName() !== 'auth.html') {
     redirectTo(buildAuthPageUrl('login', 'index.html'));
     return;
   }
   initAccountEntryPoints();
-  initGlobalSearch();
   await initAuthPage();
   await initMaintenanceMode();
 });

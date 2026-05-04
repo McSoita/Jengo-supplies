@@ -1,5 +1,6 @@
 (function () {
-  const supabase = window.supabaseClient;
+  let supabase = null;
+  const helpers = window.JengoSupabase || {};
   const legacyCatalog = window.JengoLegacyCatalog || {
     products: [],
     categoryLabels: {},
@@ -10,7 +11,14 @@
   };
   const CATEGORY_LABELS = legacyCatalog.categoryLabels || {};
 
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      supabase = window.supabaseClient || await (helpers.ready || helpers.getClient?.());
+    } catch (error) {
+      handlePageError(error);
+      return;
+    }
+
     if (document.body.classList.contains('page-products')) {
       initProductsPage().catch(handlePageError);
     }

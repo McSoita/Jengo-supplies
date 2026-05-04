@@ -1168,6 +1168,13 @@
   }
 
   async function bootstrap() {
+    try {
+      await (helpers.ready || helpers.getClient?.());
+    } catch (error) {
+      console.error('Checkout bootstrap error:', error);
+      return;
+    }
+
     ensureCheckoutScaffold();
     state.cartItems = getCartItems();
 
