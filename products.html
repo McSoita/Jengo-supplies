@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Jengo Supplies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --clay: #C4501A;
+      --clay-d: #9C3C10;
+      --clay-l: #F5E6DC;
+      --green: #1A5C30;
+      --green-d: #0F3B1E;
+      --green-l: #E4F0E9;
+      --gold: #D4A017;
+      --gold-l: #FDF3D8;
+      --dark: #1A1A18;
+      --mid: #4A4A44;
+      --muted: #7A7A72;
+      --border: #E2DDD5;
+      --cream: #FAF8F4;
+      --white: #FFFFFF;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--font-body);
+      border: none;
+    }
+
+    input,
+    select {
+      font-family: var(--font-body);
+    }
+  </style>
+  <link rel="stylesheet" href="site-theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="page-shell page-products">
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="ann-bar">
+    🚚 Free delivery on orders over KES 50,000 within Nairobi &nbsp;<span>|</span>&nbsp;
+    📞 0700 123 456 &nbsp;<span>|</span>&nbsp;
+    ✅ M-Pesa accepted on all orders
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">JENGO<span>.</span></div>
+          <div class="logo-sub">Construction Supplies</div>
+        </div>
+      </a>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search cement, tiles, iron sheets, paint…" />
+        <button class="search-btn" id="do-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <a href="auth.html" class="hdr-btn open-auth" style="text-decoration: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Account</span>
+        </a>
+      </div>
+      <a href="cart.html" class="cart-btn" id="cart-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        Cart <div class="cart-count" id="cart-count">0</div>
+      </a>
+    </div>
+  </header>
+
+  <!-- CATEGORY NAV -->
+  <nav class="cat-nav">
+    <div class="cat-nav-inner">
+      <a href="index.html" class="cat-link">Home</a>
+      <a href="products.html" class="cat-link active" data-cat="all">All Products</a>
+      <a href="products.html?cat=cement" class="cat-link" data-cat="cement">Cement & Concrete</a>
+      <a href="products.html?cat=steel" class="cat-link" data-cat="steel">Steel & Iron</a>
+      <a href="products.html?cat=roofing" class="cat-link" data-cat="roofing">Roofing</a>
+      <a href="products.html?cat=tiles" class="cat-link" data-cat="tiles">Tiles & Flooring</a>
+      <a href="products.html?cat=paint" class="cat-link" data-cat="paint">Paint</a>
+      <a href="products.html?cat=timber" class="cat-link" data-cat="timber">Timber</a>
+      <a href="products.html?cat=plumbing" class="cat-link" data-cat="plumbing">Plumbing</a>
+      <a href="products.html?cat=electrical" class="cat-link" data-cat="electrical">Electrical</a>
+      <a href="products.html?cat=tools" class="cat-link" data-cat="tools">Tools</a>
+      <a href="products.html?cat=aggregate" class="cat-link" data-cat="aggregate">Aggregates</a>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="sep">›</span>
+    <span class="current" id="breadcrumb-label">All Products</span>
+  </div>
+
+  <!-- PAGE LAYOUT -->
+  <div class="page-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="filter-panel">
+        <div class="filter-head">
+          <h3>Filters</h3>
+          <button class="clear-btn" id="clear-all">Clear all</button>
+        </div>
+
+        <!-- Category -->
+        <div class="filter-section">
+          <h4>Category</h4>
+          <div id="category-filter-options">
+            <div class="filter-option"><input type="checkbox" id="f-loading-category" disabled><label for="f-loading-category">Loading categories <span class="filter-count">...</span></label></div>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-section">
+          <h4>Price Range (KES)</h4>
+          <div class="price-inputs">
+            <div class="price-inp-wrap"><span>Min</span><input class="price-inp" type="number" id="price-min"
+                placeholder="0" /></div>
+            <div class="price-inp-wrap"><span>Max</span><input class="price-inp" type="number" id="price-max"
+                placeholder="100,000" /></div>
+          </div>
+          <button class="apply-price" id="apply-price">Apply</button>
+        </div>
+
+        <!-- Brand -->
+        <div class="filter-section">
+          <h4>Brand</h4>
+          <div id="brand-filter-options">
+            <div class="filter-option"><input type="checkbox" id="f-loading-brand" disabled><label for="f-loading-brand">Loading brands <span class="filter-count">...</span></label></div>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="filter-section">
+          <h4>Availability</h4>
+          <div class="filter-option"><input type="checkbox" id="in-stock"><label for="in-stock">In Stock <span
+                class="filter-count">186</span></label></div>
+          <div class="filter-option"><input type="checkbox" id="bulk-avail"><label for="bulk-avail">Bulk Available <span
+                class="filter-count">94</span></label></div>
+          <div class="filter-option"><input type="checkbox" id="on-sale"><label for="on-sale">On Sale <span
+                class="filter-count">31</span></label></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS AREA -->
+    <div class="products-area">
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button class="mobile-filter-btn" id="mobile-filter-toggle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+              <line x1="11" y1="18" x2="13" y2="18" />
+            </svg>
+            Filters
+          </button>
+          <p class="results-count">Showing <strong id="result-count">24</strong> products</p>
+        </div>
+        <div class="toolbar-right">
+          <select class="sort-select" id="sort-select">
+            <option value="popular">Most Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest Arrivals</option>
+            <option value="rating">Top Rated</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="grid-view-btn" title="Grid view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+              </svg>
+            </button>
+            <button class="view-btn" id="list-view-btn" title="List view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE FILTER TAGS -->
+      <div class="active-filters" id="active-filters"></div>
+
+      <!-- PRODUCT GRID -->
+      <div class="prod-grid" id="prod-grid"></div>
+
+      <!-- PAGINATION -->
+      <div class="pagination" id="pagination"></div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-bottom-only">
+      <p>© 2024 Jengo Supplies Ltd. Nairobi, Kenya.</p>
+      <div class="payment-badges">
+        <div class="pay-badge mpesa">M-Pesa</div>
+        <div class="pay-badge">Visa</div>
+        <div class="pay-badge">Mastercard</div>
+        <div class="pay-badge">Bank Transfer</div>
+      </div>
+    </div>
+  </footer>
+<script src="supabase-config.js"></script>
+  <script src="cart-manager.js"></script>
+  <script src="product-media.js"></script>
+  <script src="legacy-catalog.js"></script>
+  <script src="storefront-catalog.js"></script>
+</body>
+
+</html>

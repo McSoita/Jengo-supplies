@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Jengo Supplies</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --clay: #C4501A;
+      --clay-d: #9C3C10;
+      --clay-l: #F5E6DC;
+      --green: #1A5C30;
+      --green-d: #0F3B1E;
+      --green-l: #E4F0E9;
+      --gold: #D4A017;
+      --gold-l: #FDF3D8;
+      --dark: #1A1A18;
+      --mid: #4A4A44;
+      --muted: #7A7A72;
+      --border: #E2DDD5;
+      --cream: #FAF8F4;
+      --white: #FFFFFF;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--font-body);
+      border: none;
+      background: none;
+    }
+
+    input,
+    select,
+    textarea {
+      font-family: var(--font-body);
+    }
+  </style>
+  <link rel="stylesheet" href="site-theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body.page-account {
+      --account-page-bg:
+        radial-gradient(circle at top right, rgba(244, 211, 171, 0.45), transparent 26%),
+        linear-gradient(180deg, #fff 0, #faf8f4 220px, #f5f0e8 100%);
+      --account-surface: rgba(255, 255, 255, 0.88);
+      --account-surface-strong: #ffffff;
+      --account-border: rgba(226, 221, 213, 0.92);
+      --account-shadow: 0 18px 34px rgba(26, 26, 24, 0.06);
+      --account-text: #1a1a18;
+      --account-muted: #4a4a44;
+      --account-soft-text: #7a7a72;
+      --account-header-bg: rgba(250, 248, 244, 0.94);
+      --account-nav-bg: rgba(245, 230, 220, 0.88);
+      --account-nav-text: #c4501a;
+      --account-input-bg: #ffffff;
+      --account-toolbar-bg:
+        radial-gradient(circle at top right, rgba(244, 211, 171, 0.32), transparent 30%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(250, 248, 244, 0.92));
+      --account-footer-bg: #111110;
+      --account-footer-text: rgba(255, 255, 255, 0.68);
+      background: var(--account-page-bg);
+      color: var(--account-text);
+    }
+
+    body.page-account[data-theme="dark"] {
+      --account-page-bg:
+        radial-gradient(circle at top right, rgba(196, 80, 26, 0.16), transparent 24%),
+        linear-gradient(180deg, #111514 0, #151a1a 220px, #0d1112 100%);
+      --account-surface: rgba(20, 25, 27, 0.86);
+      --account-surface-strong: #182022;
+      --account-border: rgba(122, 134, 136, 0.26);
+      --account-shadow: 0 24px 42px rgba(0, 0, 0, 0.34);
+      --account-text: #f4efe6;
+      --account-muted: #d5cabb;
+      --account-soft-text: #a99e92;
+      --account-header-bg: rgba(13, 17, 18, 0.92);
+      --account-nav-bg: rgba(196, 80, 26, 0.16);
+      --account-nav-text: #f5b38d;
+      --account-input-bg: #101617;
+      --account-toolbar-bg:
+        radial-gradient(circle at top right, rgba(196, 80, 26, 0.18), transparent 28%),
+        linear-gradient(135deg, rgba(24, 32, 34, 0.96), rgba(17, 23, 24, 0.92));
+      --account-footer-bg: #090c0d;
+      --account-footer-text: rgba(255, 255, 255, 0.72);
+    }
+
+    body.page-account header {
+      background: var(--account-header-bg);
+      border-bottom-color: var(--account-border);
+    }
+
+    body.page-account .ann-bar {
+      background: #111110;
+      color: #f7f1e8;
+    }
+
+    body.page-account .search-bar,
+    body.page-account .hdr-btn,
+    body.page-account .cart-btn,
+    body.page-account .account-sidebar,
+    body.page-account .account-content,
+    body.page-account .account-dashboard,
+    body.page-account .account-guest,
+    body.page-account .account-toolbar,
+    body.page-account .overview-card,
+    body.page-account .order-card,
+    body.page-account .address-card,
+    body.page-account .empty-panel,
+    body.page-account .order-summary-block {
+      background: var(--account-surface);
+      border-color: var(--account-border);
+      box-shadow: var(--account-shadow);
+    }
+
+    body.page-account .search-bar,
+    body.page-account .hdr-btn,
+    body.page-account .cart-btn,
+    body.page-account .account-sidebar,
+    body.page-account .account-content,
+    body.page-account .account-toolbar,
+    body.page-account .empty-panel,
+    body.page-account .order-summary-block,
+    body.page-account .form-input {
+      border: 1px solid var(--account-border);
+    }
+
+    body.page-account .search-bar,
+    body.page-account .hdr-btn,
+    body.page-account .cart-btn,
+    body.page-account .form-input {
+      background: var(--account-surface-strong);
+    }
+
+    body.page-account .search-bar input,
+    body.page-account .hdr-btn,
+    body.page-account .cart-btn,
+    body.page-account .form-input,
+    body.page-account .account-breadcrumb a,
+    body.page-account .account-breadcrumb-current,
+    body.page-account .order-card,
+    body.page-account .address-card,
+    body.page-account .empty-panel,
+    body.page-account .account-toolbar-title,
+    body.page-account .section-title,
+    body.page-account .sidebar-link,
+    body.page-account .account-sidebar-head h3 {
+      color: var(--account-text);
+    }
+
+    body.page-account .logo-sub,
+    body.page-account .cat-link,
+    body.page-account .breadcrumb,
+    body.page-account .overview-note,
+    body.page-account .theme-toggle-kicker,
+    body.page-account .account-toolbar-note,
+    body.page-account .account-sidebar-head span,
+    body.page-account .tracker-step,
+    body.page-account .payment-badges .pay-badge {
+      color: var(--account-soft-text);
+    }
+
+    body.page-account .cat-nav {
+      background: var(--account-surface-strong);
+      border-bottom-color: var(--account-border);
+    }
+
+    body.page-account .account-breadcrumb {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--account-soft-text);
+    }
+
+    body.page-account .account-breadcrumb-sep {
+      opacity: 0.45;
+    }
+
+    body.page-account .account-breadcrumb-current {
+      font-weight: 600;
+    }
+
+    body.page-account .account-sidebar {
+      border-radius: 28px;
+      padding: 18px 0;
+      overflow: hidden;
+    }
+
+    body.page-account .account-sidebar-head {
+      padding: 0 24px 20px;
+      border-bottom: 1px solid var(--account-border);
+      margin-bottom: 10px;
+    }
+
+    body.page-account .account-sidebar-head span {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    body.page-account .account-nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    body.page-account .sidebar-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 700;
+      background: transparent;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    body.page-account .sidebar-link.active,
+    body.page-account .sidebar-link:hover {
+      background: var(--account-nav-bg);
+      color: var(--account-nav-text);
+    }
+
+    body.page-account .sidebar-link-logout {
+      margin-top: 16px;
+      color: var(--clay);
+    }
+
+    body.page-account .account-toolbar {
+      margin-bottom: 18px;
+      border-radius: 28px;
+      padding: 24px;
+      background: var(--account-toolbar-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    body.page-account .account-toolbar-kicker,
+    body.page-account .theme-toggle-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+
+    body.page-account .account-toolbar-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      line-height: 1.04;
+      margin-top: 8px;
+    }
+
+    body.page-account .account-toolbar-note {
+      max-width: 60ch;
+      margin-top: 10px;
+      font-size: 0.96rem;
+    }
+
+    body.page-account .theme-toggle {
+      min-width: 220px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: var(--account-surface-strong);
+      border: 1px solid var(--account-border);
+      color: var(--account-text);
+      box-shadow: var(--account-shadow);
+    }
+
+    body.page-account .theme-toggle-copy {
+      display: grid;
+      gap: 4px;
+      text-align: left;
+    }
+
+    body.page-account .theme-toggle-label {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    body.page-account .theme-toggle-track {
+      width: 52px;
+      height: 30px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(196, 80, 26, 0.18);
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+
+    body.page-account .theme-toggle-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--clay);
+      box-shadow: 0 6px 16px rgba(196, 80, 26, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    body.page-account[data-theme="dark"] .theme-toggle-track {
+      background: rgba(245, 179, 141, 0.3);
+    }
+
+    body.page-account[data-theme="dark"] .theme-toggle-thumb {
+      transform: translateX(22px);
+      background: #f4efe6;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+    }
+
+    body.page-account .account-overview {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      border-bottom-color: var(--account-border);
+    }
+
+    body.page-account .form-group label {
+      color: var(--account-muted);
+    }
+
+    body.page-account .form-input {
+      color: var(--account-text);
+      background: var(--account-input-bg);
+    }
+
+    body.page-account .form-input[disabled] {
+      opacity: 0.78;
+      cursor: not-allowed;
+      background: var(--account-surface);
+    }
+
+    body.page-account .form-input:focus {
+      border-color: var(--clay);
+      box-shadow: 0 0 0 3px rgba(196, 80, 26, 0.12);
+      outline: none;
+    }
+
+    body.page-account .order-items-list {
+      padding-left: 18px;
+    }
+
+    body.page-account .order-items-list li + li {
+      margin-top: 8px;
+    }
+
+    body.page-account .account-footer {
+      margin-top: 32px;
+      padding: 28px 24px;
+      background: var(--account-footer-bg);
+      color: var(--account-footer-text);
+    }
+
+    body.page-account .account-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    body.page-account .account-footer-payments {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.page-account .pay-badge {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    body.page-account .pay-badge.pay-badge-mpesa {
+      background: #00A651;
+      color: #fff;
+    }
+
+    body.page-account .sidebar-link:focus-visible,
+    body.page-account .theme-toggle:focus-visible,
+    body.page-account .btn-save:focus-visible,
+    body.page-account .btn-secondary:focus-visible,
+    body.page-account .btn-ghost:focus-visible {
+      outline: 3px solid rgba(196, 80, 26, 0.22);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 760px) {
+      body.page-account .account-breadcrumb,
+      body.page-account .account-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      body.page-account .account-toolbar {
+        padding: 20px;
+      }
+
+      body.page-account .theme-toggle {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="page-shell page-account">
+  <div class="ann-bar">
+    Free delivery on orders over KES 50,000 within Nairobi <span>|</span>
+    0700 123 456 <span>|</span>
+    M-Pesa accepted on all orders
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">JENGO<span>.</span></div>
+          <div class="logo-sub">Construction Supplies</div>
+        </div>
+      </a>
+      <div class="search-bar">
+        <input type="text" id="global-search-input" placeholder="Search cement, tiles, iron sheets, paint...">
+        <button class="search-btn" id="global-search-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <a href="auth.html" class="hdr-btn open-auth" style="text-decoration: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Account</span>
+        </a>
+      </div>
+      <a href="cart.html" class="cart-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        Cart <div class="cart-count" id="cart-count">0</div>
+      </a>
+    </div>
+  </header>
+
+  <nav class="cat-nav">
+    <div class="cat-nav-inner">
+      <a href="index.html" class="cat-link">Home</a>
+      <a href="products.html" class="cat-link">All Products</a>
+      <a href="products.html?cat=cement" class="cat-link">Cement & Concrete</a>
+      <a href="products.html?cat=steel" class="cat-link">Steel & Iron</a>
+      <a href="products.html?cat=roofing" class="cat-link">Roofing</a>
+      <a href="products.html?cat=tiles" class="cat-link">Tiles & Flooring</a>
+      <a href="products.html?cat=paint" class="cat-link">Paint</a>
+      <a href="products.html?cat=timber" class="cat-link">Timber</a>
+      <a href="products.html?cat=plumbing" class="cat-link">Plumbing</a>
+      <a href="products.html?cat=electrical" class="cat-link">Electrical</a>
+      <a href="products.html?cat=tools" class="cat-link">Tools</a>
+    </div>
+  </nav>
+
+  <div class="breadcrumb account-breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="account-breadcrumb-sep">></span>
+    <span class="account-breadcrumb-current">My Account</span>
+  </div>
+
+  <main class="account-container">
+    <aside class="account-sidebar">
+      <div class="account-sidebar-head">
+        <h3 id="sidebar-name">Loading...</h3>
+        <span id="sidebar-email">...</span>
+      </div>
+      <div class="account-nav" role="tablist" aria-label="Account sections">
+        <button type="button" class="sidebar-link active" data-account-tab="profile" aria-selected="true"
+          aria-controls="tab-profile">My Profile</button>
+        <button type="button" class="sidebar-link" data-account-tab="orders" aria-selected="false"
+          aria-controls="tab-orders">Order History</button>
+        <button type="button" class="sidebar-link" data-account-tab="addresses" aria-selected="false"
+          aria-controls="tab-addresses">Saved Addresses</button>
+      </div>
+      <a href="#" id="logout-btn" class="sidebar-link sidebar-link-logout">Log Out</a>
+    </aside>
+
+    <section class="account-content">
+      <div class="account-toolbar">
+        <div class="account-toolbar-copy">
+          <p class="account-toolbar-kicker">Account Dashboard</p>
+          <h1 id="account-toolbar-title" class="account-toolbar-title">My Profile</h1>
+          <p id="account-toolbar-note" class="account-toolbar-note">Manage your personal details and preferred contact
+            information.</p>
+        </div>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+          <span class="theme-toggle-copy">
+            <span class="theme-toggle-kicker">Theme</span>
+            <span id="theme-toggle-label" class="theme-toggle-label">Light mode</span>
+          </span>
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+        </button>
+      </div>
+
+      <div id="account-guest" class="account-guest">
+        <h2 style="font-family: var(--font-head); font-size: 28px; margin-bottom: 12px;">Sign in to view your account
+        </h2>
+        <p style="max-width: 480px; margin: 0 auto; color: var(--account-soft-text);">Your profile, delivery addresses, and live
+          order status all appear here once you are signed in.</p>
+        <div class="guest-actions">
+          <button class="btn-secondary" id="guest-signin-btn">Sign In</button>
+          <button class="btn-ghost" id="guest-register-btn">Create Account</button>
+        </div>
+      </div>
+
+      <div id="account-dashboard" class="account-dashboard">
+        <div id="account-overview" class="account-overview"></div>
+
+        <div id="tab-profile" class="tab-section active" role="tabpanel" aria-hidden="false">
+          <h2 class="section-title">Personal Information</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prof-first">First Name</label>
+              <input type="text" class="form-input" id="prof-first">
+            </div>
+            <div class="form-group">
+              <label for="prof-last">Last Name</label>
+              <input type="text" class="form-input" id="prof-last">
+            </div>
+            <div class="form-group">
+              <label for="prof-email">Email Address</label>
+              <input type="email" class="form-input" id="prof-email" disabled title="Email cannot be changed here">
+            </div>
+            <div class="form-group">
+              <label for="prof-phone">Phone Number</label>
+              <input type="tel" class="form-input" id="prof-phone">
+            </div>
+          </div>
+          <button class="btn-save" id="save-profile-btn">Save Changes</button>
+        </div>
+
+        <div id="tab-orders" class="tab-section" role="tabpanel" aria-hidden="true">
+          <h2 class="section-title">Order History</h2>
+          <div id="orders-container"></div>
+        </div>
+
+        <div id="tab-addresses" class="tab-section" role="tabpanel" aria-hidden="true">
+          <h2 class="section-title">Saved Addresses</h2>
+          <div id="addresses-container" class="address-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="account-footer">
+    <div class="account-footer-inner">
+      <p>&copy; 2024 Jengo Supplies Ltd. Nairobi, Kenya.</p>
+      <div class="account-footer-payments">
+        <div class="pay-badge pay-badge-mpesa">M-Pesa</div>
+        <div class="pay-badge">Visa</div>
+        <div class="pay-badge">Mastercard</div>
+        <div class="pay-badge">Bank Transfer</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="account-dashboard.js"></script>
+</body>
+
+</html>

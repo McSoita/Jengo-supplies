@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jengo Supplies — Kenya's Construction Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="index-page.css" />
+  <link rel="stylesheet" href="site-theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="page-shell page-home">
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="ann-bar">
+    🚚 Free delivery on orders over KES 50,000 within Nairobi &nbsp;<span>|</span>&nbsp;
+    📞 Call us: 0700 123 456 &nbsp;<span>|</span>&nbsp;
+    ✅ M-Pesa accepted on all orders
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">JENGO<span>.</span></div>
+          <div class="logo-sub">Construction Supplies</div>
+        </div>
+      </a>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search cement, tiles, iron sheets, paint…" />
+        <button class="search-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <a href="auth.html" class="hdr-btn open-auth" style="text-decoration: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Account</span>
+        </a>
+
+      </div>
+
+      <a href="cart.html" class="cart-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        Cart <div class="cart-count">0</div>
+      </a>
+
+
+    </div>
+  </header>
+
+  <!-- CATEGORY NAV -->
+  <nav class="cat-nav">
+    <div class="cat-nav-inner">
+      <a href="products.html" class="cat-link active">All Products</a>
+      <a href="products.html?cat=cement" class="cat-link">Cement & Concrete</a>
+      <a href="products.html?cat=steel" class="cat-link">Steel & Iron</a>
+      <a href="products.html?cat=roofing" class="cat-link">Roofing</a>
+      <a href="products.html?cat=tiles" class="cat-link">Tiles & Flooring</a>
+      <a href="products.html?cat=paint" class="cat-link">Paint</a>
+      <a href="products.html?cat=timber" class="cat-link">Timber</a>
+      <a href="products.html?cat=plumbing" class="cat-link">Plumbing</a>
+      <a href="products.html?cat=electrical" class="cat-link">Electrical</a>
+      <a href="products.html?cat=tools" class="cat-link">Tools</a>
+      <a href="products.html?cat=aggregate" class="cat-link">Aggregates</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-img-area"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">🇰🇪 Kenya's #1 Construction Store</div>
+      <h1>Build Kenya.<br /><em>One Order</em><br />at a Time.</h1>
+      <p class="hero-sub">Order cement, iron sheets, tiles, and 500+ materials online. Get delivered to your site across
+        Nairobi and beyond.</p>
+      <p class="hero-swahili">Jengo bora linaanza na vifaa bora — A strong building starts with strong materials.</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn-primary">Shop All Products →</a>
+        <a href="about.html" class="btn-outline">How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-lbl">Products in stock</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">24hr</div>
+          <div class="hero-stat-lbl">Nairobi delivery</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">M-Pesa</div>
+          <div class="hero-stat-lbl">Pay on checkout</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- M-PESA STRIP -->
+  <div class="mpesa-strip">
+    <div class="mpesa-inner">
+      <div class="mpesa-item">
+        <div class="mpesa-icon">📦</div>
+        <div>
+          <strong>Site Delivery</strong>
+          <span class="mpesa-label">Nairobi CBD, Westlands, Thika, Kiambu & more</span>
+        </div>
+      </div>
+      <div class="mpesa-item">
+        <div class="mpesa-icon">💚</div>
+        <div>
+          <strong>M-Pesa Accepted</strong>
+          <span class="mpesa-label">Lipa Na M-Pesa at checkout — Paybill: 123456</span>
+        </div>
+      </div>
+      <div class="mpesa-item">
+        <div class="mpesa-icon">🏗️</div>
+        <div>
+          <strong>Bulk Order Discounts</strong>
+          <span class="mpesa-label">Order 50+ bags of cement and save up to 12%</span>
+        </div>
+      </div>
+      <div class="mpesa-item">
+        <div class="mpesa-icon">📞</div>
+        <div>
+          <strong>Expert Advice</strong>
+          <span class="mpesa-label">Fundi Support: Mon–Sat 7am–7pm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP BY CATEGORY -->
+  <section class="categories">
+    <div class="section-hd">
+      <div>
+        <h2>Shop by <span>Category</span></h2>
+        <p>Everything you need for your construction project, under one roof</p>
+      </div>
+      <a href="products.html" class="see-all">View all →</a>
+    </div>
+    <div class="cat-grid">
+      <a href="products.html?cat=cement" class="cat-card">
+        <div class="cat-card-icon" style="background:#F5E6DC;">🏗️</div>
+        <div class="cat-card-name">Cement &amp; Concrete</div>
+      </a>
+      <a href="products.html?cat=steel" class="cat-card">
+        <div class="cat-card-icon" style="background:#E8EEE9;">🔩</div>
+        <div class="cat-card-name">Steel &amp; Iron Sheets</div>
+      </a>
+      <a href="products.html?cat=roofing" class="cat-card">
+        <div class="cat-card-icon" style="background:#FDF3D8;">🏠</div>
+        <div class="cat-card-name">Roofing Materials</div>
+      </a>
+      <a href="products.html?cat=tiles" class="cat-card">
+        <div class="cat-card-icon" style="background:#EBF0F8;">🪨</div>
+        <div class="cat-card-name">Tiles &amp; Flooring</div>
+      </a>
+      <a href="products.html?cat=paint" class="cat-card">
+        <div class="cat-card-icon" style="background:#F5E6DC;">🎨</div>
+        <div class="cat-card-name">Paint &amp; Coatings</div>
+      </a>
+      <a href="products.html?cat=timber" class="cat-card">
+        <div class="cat-card-icon" style="background:#E8EEE9;">🌲</div>
+        <div class="cat-card-name">Timber &amp; Boards</div>
+      </a>
+      <a href="products.html?cat=plumbing" class="cat-card">
+        <div class="cat-card-icon" style="background:#EBF0F8;">🔧</div>
+        <div class="cat-card-name">Plumbing</div>
+      </a>
+      <a href="products.html?cat=electrical" class="cat-card">
+        <div class="cat-card-icon" style="background:#FDF3D8;">⚡</div>
+        <div class="cat-card-name">Electrical</div>
+      </a>
+      <a href="products.html?cat=tools" class="cat-card">
+        <div class="cat-card-icon" style="background:#F5E6DC;">⚒️</div>
+        <div class="cat-card-name">Tools &amp; Equipment</div>
+      </a>
+      <a href="products.html?cat=doors" class="cat-card">
+        <div class="cat-card-icon" style="background:#E8EEE9;">🪟</div>
+        <div class="cat-card-name">Doors &amp; Windows</div>
+      </a>
+      <a href="products.html?cat=aggregate" class="cat-card">
+        <div class="cat-card-icon" style="background:#EBF0F8;">🪣</div>
+        <div class="cat-card-name">Aggregates &amp; Sand</div>
+      </a>
+      <a href="products.html?cat=sanitary" class="cat-card">
+        <div class="cat-card-icon" style="background:#FDF3D8;">🔌</div>
+        <div class="cat-card-name">Sanitary Ware</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="products">
+    <div class="section-hd">
+      <div>
+        <h2>Best Selling <span>Products</span></h2>
+        <p>Most ordered by contractors and home builders across Kenya</p>
+      </div>
+      <a href="products.html" class="see-all">See all →</a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="prod-card" data-product-id="1">
+        <div class="prod-badge badge-hot">Best Seller</div>
+        <div class="prod-img has-photo" data-cart-emoji="🏗️">
+          <img class="product-media-photo" src="assets/products/cement.jpg" alt="Stacked cement bags in a warehouse" loading="eager" decoding="async">
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Bamburi</div>
+          <div class="prod-name">Bamburi Portland Cement 50kg</div>
+          <div class="prod-price-row">
+            <span class="prod-price">KES 820</span>
+            <span class="prod-unit">/bag</span>
+            <span class="prod-old">KES 900</span>
+          </div>
+          <button class="prod-add">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prod-card" data-product-id="6">
+        <div class="prod-badge badge-deal">Bulk Deal</div>
+        <div class="prod-img has-photo" data-cart-emoji="🏠">
+          <img class="product-media-photo" src="assets/products/roofing.jpg" alt="Corrugated roofing sheets catching warm light" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">MRM</div>
+          <div class="prod-name">MRM Dumuzas Corrugated 2.5M</div>
+          <div class="prod-price-row">
+            <span class="prod-price">KES 1,200</span>
+            <span class="prod-unit">/sheet</span>
+          </div>
+          <button class="prod-add">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prod-card" data-product-id="15">
+        <div class="prod-badge badge-new">New In</div>
+        <div class="prod-img has-photo" data-cart-emoji="⬛">
+          <img class="product-media-photo" src="assets/products/tile-floor.jpg" alt="Decorative ceramic floor tiles" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Savanna</div>
+          <div class="prod-name">Savanna Porcelain 60x60</div>
+          <div class="prod-price-row">
+            <span class="prod-price">KES 2,200</span>
+            <span class="prod-unit">/sqm</span>
+          </div>
+          <button class="prod-add">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prod-card" data-product-id="19">
+        <div class="prod-img has-photo" data-cart-emoji="🎨">
+          <img class="product-media-photo" src="assets/products/paint.jpg" alt="Paint tins arranged on a tiled floor" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Dulux</div>
+          <div class="prod-name">Dulux WeatherShield 20L</div>
+          <div class="prod-price-row">
+            <span class="prod-price">KES 9,800</span>
+            <span class="prod-unit">/tin</span>
+          </div>
+          <button class="prod-add">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prod-card" data-product-id="11">
+        <div class="prod-badge badge-hot">Popular</div>
+        <div class="prod-img has-photo" data-cart-emoji="🔩">
+          <img class="product-media-photo" src="assets/products/rebar.jpg" alt="Building frame with exposed rebar on a construction site" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Devki</div>
+          <div class="prod-name">Steel Rebar Y12 — 12m Bar</div>
+          <div class="prod-price-row">
+            <span class="prod-price">KES 1,350</span>
+            <span class="prod-unit">/length</span>
+          </div>
+          <button class="prod-add">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prod-card" data-product-id="21">
+        <div class="prod-img has-photo" data-cart-emoji="🪵">
+          <img class="product-media-photo" src="assets/products/timber.jpg" alt="Stacks of timber planks in a lumber yard" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Kenya Timber</div>
+          <div class="prod-name">Cypress Timber 2"x3" — 3 Metres</div>
+          <div class="prod-price-row">
+            <span class="prod-price">KES 65</span>
+            <span class="prod-unit">/ft</span>
+          </div>
+          <button class="prod-add">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prod-card" data-product-id="7">
+        <div class="prod-badge badge-deal">Save 15%</div>
+        <div class="prod-img has-photo" data-cart-emoji="🏠">
+          <img class="product-media-photo" src="assets/products/roofing.jpg" alt="Corrugated roofing sheets catching warm light" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Rambai</div>
+          <div class="prod-name">Box Profile Roofing Sheet 0.4mm (3m)</div>
+          <div class="prod-price-row">
+            <span class="prod-price">KES 1,500</span>
+            <span class="prod-unit">/sheet</span>
+          </div>
+          <button class="prod-add">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prod-card" data-product-id="24">
+        <div class="prod-img has-photo" data-cart-emoji="🔧">
+          <img class="product-media-photo" src="assets/products/pipes.jpg" alt="Industrial pipes and valves mounted on a wall" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Elson</div>
+          <div class="prod-name">uPVC Pressure Pipe 3/4" — 6m</div>
+          <div class="prod-price-row">
+            <span class="prod-price">KES 450</span>
+            <span class="prod-unit">/length</span>
+          </div>
+          <button class="prod-add">+ Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROMO BANNERS -->
+  <section class="promo-section">
+    <div class="section-hd" style="padding-bottom:16px;">
+      <div>
+        <h2>Current <span>Deals</span></h2>
+      </div>
+    </div>
+    <div class="promo-inner">
+      <div class="promo-card promo-card-a">
+        <div class="promo-pattern"></div>
+        <div class="promo-deco">🏗️</div>
+        <div class="promo-eyebrow">Limited Offer</div>
+        <div class="promo-title">Buy 50 Bags of Cement,<br>Get 3 Free</div>
+        <a href="products.html#cement" class="promo-btn">Shop Cement →</a>
+      </div>
+      <div class="promo-card promo-card-b">
+        <div class="promo-pattern"></div>
+        <div class="promo-deco">🏠</div>
+        <div class="promo-eyebrow">Roofing Season</div>
+        <div class="promo-title">Up to 15% Off All<br>Iron Sheets &amp; Roofing</div>
+        <a href="products.html#roofing" class="promo-btn">Shop Roofing →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <div class="trust-icon" style="background:var(--clay-l);">🚚</div>
+        <h3>Site Delivery</h3>
+        <p>We deliver directly to your construction site across Nairobi, Kiambu, Thika and Machakos.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:var(--green-l);">💚</div>
+        <h3>M-Pesa Payments</h3>
+        <p>Pay securely with Lipa Na M-Pesa. No cash needed, no queues. Instant confirmation.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:var(--gold-l);">🏅</div>
+        <h3>Genuine Products</h3>
+        <p>All products sourced directly from certified manufacturers. No counterfeits, ever.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:var(--clay-l);">📞</div>
+        <h3>Fundi Support</h3>
+        <p>Talk to our technical team before you order. We help you get the right quantities.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:var(--green-l);">🔄</div>
+        <h3>Easy Returns</h3>
+        <p>Wrong spec? Damaged delivery? We'll sort it within 48 hours. No questions asked.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP CTA -->
+  <section class="wa-cta">
+    <div class="wa-inner">
+      <h2>Not sure what you need?</h2>
+      <p>Chat with our team on WhatsApp. Send your building plan and we'll give you a full materials estimate — for
+        free.</p>
+      <a href="https://wa.me/254700123456?text=Hello%20Jengo%20Supplies%2C%20I%20need%20help%20with%20my%20order"
+        class="wa-btn" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+          <path
+            d="M12 0C5.373 0 0 5.373 0 12c0 2.136.563 4.14 1.54 5.877L.057 24l6.307-1.548A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.893 9.893 0 01-5.035-1.372l-.361-.214-3.741.919.938-3.638-.236-.374A9.894 9.894 0 012.104 12C2.104 6.53 6.53 2.104 12 2.104S21.896 6.53 21.896 12 17.47 21.896 12 21.896z" />
+        </svg>
+        Order via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo-text">JENGO<span style="color:var(--clay)">.</span></div>
+          <p>Kenya's trusted online construction materials store. Quality products, site delivery, and M-Pesa payments —
+            making building simpler since 2024.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#">Cement & Concrete</a></li>
+            <li><a href="#">Steel & Iron</a></li>
+            <li><a href="#">Roofing</a></li>
+            <li><a href="#">Tiles & Flooring</a></li>
+            <li><a href="#">Paint</a></li>
+            <li><a href="#">Timber</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">How to Order</a></li>
+            <li><a href="#">Delivery Info</a></li>
+            <li><a href="#">Returns Policy</a></li>
+            <li><a href="#">Bulk Orders</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Become a Supplier</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Jengo Supplies Ltd. Nairobi, Kenya. All rights reserved.</p>
+        <div class="payment-badges">
+          <div class="pay-badge mpesa">M-Pesa</div>
+          <div class="pay-badge">Visa</div>
+          <div class="pay-badge">Mastercard</div>
+          <div class="pay-badge">Bank Transfer</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="supabase-config.js"></script>
+  <script src="cart-manager.js"></script>
+  <script src="product-media.js"></script>
+  <script src="legacy-catalog.js"></script>
+  <script type="module" src="modules/pages/home-page.js"></script>
+</body>
+
+</html>

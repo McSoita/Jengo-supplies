@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart — Jengo Supplies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --clay:#C4501A; --clay-d:#9C3C10; --clay-l:#F5E6DC;
+      --green:#1A5C30; --green-d:#0F3B1E; --green-l:#E4F0E9;
+      --gold:#D4A017; --gold-l:#FDF3D8;
+      --dark:#1A1A18; --mid:#4A4A44; --muted:#7A7A72;
+      --border:#E2DDD5; --cream:#FAF8F4; --white:#FFFFFF;
+      --font-head:'Syne',sans-serif; --font-body:'DM Sans',sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--cream); color: var(--dark); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; }
+  </style>
+  <link rel="stylesheet" href="site-theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-shell page-cart">
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann-bar">
+  🚚 Free delivery on orders over KES 50,000 within Nairobi &nbsp;<span>|</span>&nbsp;
+  📞 0700 123 456 &nbsp;<span>|</span>&nbsp;
+  ✅ M-Pesa accepted on all orders
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">JENGO<span>.</span></div>
+        <div class="logo-sub">Construction Supplies</div>
+      </div>
+    </a>
+    <div class="search-bar">
+      <input type="text" placeholder="Search cement, tiles, iron sheets, paint…" />
+      <button class="search-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+<a href="auth.html" class="hdr-btn open-auth" style="text-decoration: none;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+  <span>Account</span>
+</a>
+    <button class="cart-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart <div class="cart-count" id="cart-count">0</div>
+    </button>
+  </div>
+</header>
+
+<!-- PROGRESS STEPS -->
+<div class="progress-bar">
+  <div class="progress-inner">
+    <div class="step active">
+      <div class="step-circle">1</div>
+      <div class="step-label">Cart</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-circle">2</div>
+      <div class="step-label">Delivery</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-circle">3</div>
+      <div class="step-label">Payment</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <div class="step-label">Confirm</div>
+    </div>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span class="sep">›</span>
+  <span class="current">Your Cart</span>
+</div>
+
+<!-- CART LAYOUT -->
+<div class="cart-layout" id="cart-layout">
+
+  <!-- LEFT: ITEMS -->
+  <div class="cart-main" id="cart-main">
+    <div class="cart-header">
+      <h1>Your Cart <span id="item-count-title">(0 items)</span></h1>
+      <button class="clear-cart" id="clear-cart-btn">Clear cart</button>
+    </div>
+
+    <!-- TABLE HEADER -->
+    <div class="cart-table-head">
+      <div>Product</div>
+      <div>Unit Price</div>
+      <div>Quantity</div>
+      <div style="text-align:right">Total</div>
+    </div>
+
+    <!-- ITEMS -->
+    <div id="cart-items-container"></div>
+
+    <!-- BOTTOM ROW -->
+    <div class="continue-row">
+      <a href="products.html" class="continue-btn">← Continue Shopping</a>
+      <button class="continue-btn" id="update-cart-btn" style="border-color:var(--clay);color:var(--clay);">↻ Update Cart</button>
+    </div>
+
+    <!-- PROMO CODE -->
+    <div class="promo-section">
+      <h3>🏷️ Have a promo code?</h3>
+      <div class="promo-row">
+        <input type="text" class="promo-input" id="promo-input" placeholder="Enter code e.g. JENGO10" />
+        <button class="promo-apply" id="promo-apply">Apply</button>
+      </div>
+      <div class="promo-success" id="promo-success">✅ Code applied — KES 500 discount added!</div>
+      <div class="promo-error" id="promo-error">Invalid code. Try JENGO10 for 10% off.</div>
+    </div>
+
+    <!-- DELIVERY ESTIMATE -->
+    <div class="delivery-est">
+      <div class="del-icon">🚚</div>
+      <div class="del-info">
+        <strong>Estimate delivery to your site</strong>
+        <span>Select your area to see delivery time and cost</span>
+        <select id="delivery-zone">
+          <option value="">— Select delivery zone —</option>
+          <option value="cbd">Nairobi CBD — Free (next day)</option>
+          <option value="westlands">Westlands / Parklands — Free (next day)</option>
+          <option value="kiambu">Kiambu / Ruaka — KES 800 (48hrs)</option>
+          <option value="thika">Thika — KES 1,200 (48hrs)</option>
+          <option value="ngong">Ngong / Rongai — KES 1,000 (48hrs)</option>
+          <option value="machakos">Machakos — KES 1,500 (3 days)</option>
+          <option value="nakuru">Nakuru — KES 2,500 (3 days)</option>
+          <option value="mombasa">Mombasa — KES 4,500 (5 days)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: SUMMARY -->
+  <div class="order-summary">
+    <div class="summary-head">
+      <h2>Order Summary</h2>
+    </div>
+    <div class="summary-body">
+      <div class="summary-row"><span>Subtotal (<span id="s-items">0</span> items)</span><span id="s-subtotal">KES 0</span></div>
+      <div class="summary-row" id="s-discount-row" style="display:none;"><span>Promo discount</span><span id="s-discount" style="color:var(--green);">− KES 500</span></div>
+      <div class="summary-row"><span>Delivery</span><span id="s-delivery">Calculated at checkout</span></div>
+      <div class="summary-row"><span>VAT (16%)</span><span id="s-vat">KES 0</span></div>
+      <hr class="summary-divider" />
+      <div class="summary-total">
+        <span class="label">Total</span>
+        <span class="amount" id="s-total">KES 0</span>
+      </div>
+      <p class="summary-vat">Inclusive of 16% VAT</p>
+
+      <div class="saving-pill" id="saving-pill" style="display:none;">
+        <span>🎉 You're saving <strong id="saving-amount">KES 0</strong> on this order!</span>
+      </div>
+
+      <a class="checkout-btn" href="checkout.html">
+        Proceed to Checkout
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+      <button class="mpesa-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        Pay Directly via M-Pesa
+      </button>
+
+      <div class="secure-note">
+        🔒 Secured checkout · SSL encrypted
+      </div>
+    </div>
+    <div class="summary-footer">
+      <div class="trust-row"><span class="trust-icon">💚</span><span>M-Pesa Lipa Na M-Pesa accepted · Paybill 123456</span></div>
+      <div class="trust-row"><span class="trust-icon">🚚</span><span>Free delivery on orders over KES 50,000</span></div>
+      <div class="trust-row"><span class="trust-icon">🔄</span><span>48-hour hassle-free returns</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div class="reco-section" id="reco-section">
+  <div class="section-hd">
+    <h2>Frequently Bought <span>Together</span></h2>
+    <a href="products.html" class="see-all">See all →</a>
+  </div>
+  <div class="reco-grid" id="reco-grid"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom-only">
+    <p>© 2024 Jengo Supplies Ltd. Nairobi, Kenya.</p>
+    <div class="payment-badges">
+      <div class="pay-badge mpesa">M-Pesa</div>
+      <div class="pay-badge">Visa</div>
+      <div class="pay-badge">Mastercard</div>
+      <div class="pay-badge">Bank Transfer</div>
+    </div>
+  </div>
+</footer>
+<script src="supabase-config.js"></script>
+  <script src="cart-manager.js"> </script>
+<script src="product-media.js"></script>
+<script src="legacy-catalog.js"></script>
+<script type="module" src="modules/pages/cart-page.js"></script>
+</body>
+</html>

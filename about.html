@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Jengo Supplies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --clay:#C4501A; --clay-d:#9C3C10; --clay-l:#F5E6DC;
+      --green:#1A5C30; --green-d:#0F3B1E; --green-l:#E4F0E9;
+      --gold:#D4A017; --gold-l:#FDF3D8;
+      --dark:#1A1A18; --mid:#4A4A44; --muted:#7A7A72;
+      --border:#E2DDD5; --cream:#FAF8F4; --white:#FFFFFF;
+      --font-head:'Syne',sans-serif; --font-body:'DM Sans',sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--cream); color: var(--dark); line-height: 1.7; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; }
+    input, select, textarea { font-family: var(--font-body); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; left: 16px; top: 16px; z-index: 1000; padding: 10px 14px; border-radius: 999px; background: var(--dark); color: var(--white); transform: translateY(-200%); transition: transform .2s ease; }
+    .skip-link:focus { transform: translateY(0); }
+  </style>
+  <link rel="stylesheet" href="site-theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-shell page-about">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ANN BAR -->
+<div class="ann-bar">
+  🚚 Free delivery on orders over KES 50,000 within Nairobi &nbsp;<span>|</span>&nbsp;
+  📞 0700 123 456 &nbsp;<span>|</span>&nbsp;
+  ✅ M-Pesa accepted
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">JENGO<span>.</span></div>
+        <div class="logo-sub">Construction Supplies</div>
+      </div>
+    </a>
+    <div class="search-bar" role="search">
+      <label class="sr-only" for="about-search-input">Search products</label>
+      <input type="text" id="about-search-input" placeholder="Search cement, tiles, iron sheets, paint…" aria-label="Search products" />
+      <button class="search-btn" type="button" aria-label="Search products">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+<a href="auth.html" class="hdr-btn open-auth" style="text-decoration: none;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+  <span>Account</span>
+</a>
+    <a href="cart.html" class="cart-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart <span class="cart-count" id="cart-count">0</span>
+    </a>
+  </div>
+</header>
+
+<main id="main-content">
+<!-- CAT NAV -->
+<nav class="cat-nav">
+  <div class="cat-nav-inner">
+    <a href="index.html" class="cat-link">Home</a>
+    <a href="products.html" class="cat-link">All Products</a>
+    <a href="products.html?cat=cement" class="cat-link">Cement</a>
+    <a href="products.html?cat=steel" class="cat-link">Steel & Iron</a>
+    <a href="products.html?cat=roofing" class="cat-link">Roofing</a>
+    <a href="products.html?cat=tiles" class="cat-link">Tiles</a>
+    <a href="products.html?cat=paint" class="cat-link">Paint</a>
+    <a href="products.html?cat=timber" class="cat-link">Timber</a>
+    <a href="products.html?cat=plumbing" class="cat-link">Plumbing</a>
+    <a href="about.html" class="cat-link active" aria-current="page">About Us</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span class="sep">›</span>
+  <span class="current">About Us</span>
+</div>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">🇰🇪 Made in Kenya, Built for Kenya</div>
+      <h1>We're Making Construction <em>Simpler</em> for Every Kenyan Builder</h1>
+      <p>Jengo Supplies was born from a simple frustration — buying construction materials in Kenya meant endless trips to the hardware, inconsistent prices, and no guarantee of quality. We set out to fix that.</p>
+      <p class="hero-swahili">"Jengo bora linaanza na vifaa bora" — A strong building starts with strong materials</p>
+    </div>
+    <div class="hero-stats-grid">
+      <div class="hero-stat-card">
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Products in stock, sourced from certified suppliers</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">12<span>+</span></div>
+        <div class="stat-label">Delivery zones across Kenya from Nairobi to Mombasa</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">24<span>hr</span></div>
+        <div class="stat-label">Nairobi delivery turnaround on in-stock orders</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">M-Pesa enabled — every order, every product</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section" id="story">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-text">
+        <div class="section-tag">Our Story</div>
+        <h2 class="section-h2">Built by Kenyans,<br>for <em>Kenyan Builders</em></h2>
+        <p>It started with a conversation between a contractor and a homeowner on a building site in Ruaka. The contractor had made three separate trips to different hardware stores that week — once for cement, once for rebar, once for roofing sheets. Each trip was half a day. Each store had different prices for the same product. There was no way to compare, no delivery, no guarantee.</p>
+        <p>Jengo Supplies was built to solve exactly that problem. <strong>One platform. Verified products. Transparent pricing in KES. Delivered to your site.</strong> Paid for with M-Pesa — the way Kenya actually works.</p>
+        <p>We work directly with Kenya's most trusted manufacturers — Bamburi, Devki, Mabati Rolling Mills, Crown Paints, Dulux — to ensure every product on our platform is genuine, correctly priced, and available in the quantities you need, whether you're laying a single slab or running a full commercial site.</p>
+      </div>
+      <div class="story-visual">
+        <div class="story-main-card">
+          <div class="story-pattern"></div>
+          <div class="story-quote">
+            <div class="quote-mark">"</div>
+            <div class="quote-text">Every Kenyan deserves to build with confidence — knowing their materials are genuine, their price is fair, and their delivery will arrive.</div>
+            <div class="quote-author">
+              <div class="author-avatar">JM</div>
+              <div>
+                <div class="author-name">James Mwangi</div>
+                <div class="author-title">Co-Founder & CEO, Jengo Supplies</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="story-float-badge">
+          <div class="float-num">2024</div>
+          <div class="float-label">Founded in Nairobi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section values-section" id="values">
+  <div class="section-inner">
+    <div class="values-top">
+      <div>
+        <div class="section-tag" style="background:rgba(196,80,26,.15);color:#F08050;">What We Stand For</div>
+        <h2 class="section-h2">Our <em>Mission</em> & Values</h2>
+        <p class="section-lead">Everything we build — our platform, our partnerships, our delivery network — is grounded in these commitments to every Kenyan builder.</p>
+      </div>
+      <div>
+        <div class="mission-block">
+          <h3>🎯 Our Mission</h3>
+          <p>To make construction materials accessible, affordable, and trustworthy for every Kenyan — from the individual homeowner in Ruiru to the commercial contractor in Westlands.</p>
+        </div>
+        <div class="mission-block">
+          <h3>🔭 Our Vision</h3>
+          <p>A Kenya where every builder has instant access to verified materials, fair prices, and reliable delivery — contributing to a stronger built environment for all.</p>
+        </div>
+      </div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🏅</div>
+        <div class="value-title">Genuine Products Only</div>
+        <div class="value-desc">We source directly from certified manufacturers. Zero counterfeits. Every product verified against Kenya Standards (KS) before listing.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💰</div>
+        <div class="value-title">Transparent Pricing</div>
+        <div class="value-desc">The price you see is the price you pay. No hidden charges, no bargaining. Bulk discounts are shown upfront, not negotiated in a back office.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🚚</div>
+        <div class="value-title">Reliable Delivery</div>
+        <div class="value-desc">We deliver to your actual building site — not a depot three kilometres away. Real delivery windows, driver communication, and accountability.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💚</div>
+        <div class="value-title">Built for M-Pesa</div>
+        <div class="value-desc">Not bolted on as an afterthought. Lipa Na M-Pesa is our primary payment method because that's how Kenya operates. Simple, instant, confirmed by SMS.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Supporting Local Industry</div>
+        <div class="value-desc">We prioritise Kenyan manufacturers and suppliers. Every order placed on Jengo supports the local industrial ecosystem that builds this country.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">📞</div>
+        <div class="value-title">Human Support</div>
+        <div class="value-desc">Our technical team — fundis with real site experience — is available Monday to Saturday. We help you order the right product in the right quantity.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-inner">
+    <div style="text-align:center; max-width:540px; margin:0 auto;">
+      <div class="section-tag green">Simple Process</div>
+      <h2 class="section-h2">How Jengo <em>Works</em></h2>
+      <p class="section-lead" style="margin:0 auto;">From browsing to delivery, we've made it as simple as possible — no complicated forms, no long phone calls.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="how-step">
+        <div class="step-icon-wrap" style="background:var(--clay-l);">
+          🔍
+          <span class="step-num">1</span>
+        </div>
+        <h3>Browse & Select</h3>
+        <p>Search by category, brand, or specification. Filter by price and availability. Every product has full specs and Kenyan pricing.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-icon-wrap" style="background:var(--green-l);">
+          🛒
+          <span class="step-num">2</span>
+        </div>
+        <h3>Add to Cart</h3>
+        <p>Build your full materials list. Bulk discounts apply automatically — 5% from 10 units, 12% from 50 units. No negotiation needed.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-icon-wrap" style="background:var(--gold-l);">
+          💚
+          <span class="step-num">3</span>
+        </div>
+        <h3>Pay via M-Pesa</h3>
+        <p>Enter your phone number, receive an STK push, enter your PIN. Done. SMS confirmation arrives in seconds. No cash, no queues.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-icon-wrap" style="background:var(--clay-l);">
+          🚚
+          <span class="step-num">4</span>
+        </div>
+        <h3>Delivered to Site</h3>
+        <p>Our driver contacts you before arrival. We unload at your gate or site entrance. You inspect before signing off. That's the deal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPLIER BRANDS -->
+<div class="brands-section">
+  <div class="brands-inner">
+    <h3>Certified Suppliers & Brands We Stock</h3>
+    <div class="brand-logos">
+      <div class="brand-pill">🏗️ Bamburi Cement</div>
+      <div class="brand-pill">🔩 Devki Steel</div>
+      <div class="brand-pill">🏠 Mabati Rolling Mills</div>
+      <div class="brand-pill">🎨 Dulux</div>
+      <div class="brand-pill">🎨 Crown Paints</div>
+      <div class="brand-pill">🪨 Savanna Tiles</div>
+      <div class="brand-pill">🔧 Elson Pipes</div>
+      <div class="brand-pill">🌲 Kenya Timber</div>
+      <div class="brand-pill">⚒️ Bosch Tools</div>
+      <div class="brand-pill">⚡ Schneider Electric</div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="section team-section" id="team">
+  <div class="section-inner">
+    <div class="section-tag">The Team</div>
+    <h2 class="section-h2">The People Behind <em>Jengo</em></h2>
+    <p class="section-lead">A small, focused team of builders, engineers, and tech people who care deeply about Kenya's construction industry.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img" style="background:var(--clay-l);">👷</div>
+        <div class="team-body">
+          <div class="team-name">James Mwangi</div>
+          <div class="team-role">Co-Founder & CEO</div>
+          <div class="team-bio">Former site engineer with 10 years on residential and commercial projects across Nairobi. Built Jengo after spending too many mornings in hardware store queues.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img" style="background:var(--green-l);">👩‍💼</div>
+        <div class="team-body">
+          <div class="team-name">Amina Ochieng</div>
+          <div class="team-role">Co-Founder & COO</div>
+          <div class="team-bio">Supply chain specialist with a background in logistics at a major Kenyan manufacturing firm. Runs all supplier relationships and delivery operations.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img" style="background:var(--gold-l);">👨‍💻</div>
+        <div class="team-body">
+          <div class="team-name">Brian Kariuki</div>
+          <div class="team-role">Head of Technology</div>
+          <div class="team-bio">Full-stack developer and M-Pesa integration specialist. Previously built fintech products for East African markets. Keeps Jengo running fast and reliably.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img" style="background:var(--clay-l);">👩‍🔧</div>
+        <div class="team-body">
+          <div class="team-name">Grace Mutua</div>
+          <div class="team-role">Technical Advisor (Fundi Support)</div>
+          <div class="team-bio">Quantity surveyor and materials expert. Answers the phone when customers need help specifying the right grade of rebar or calculating how many bags of cement they need.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img" style="background:var(--green-l);">📦</div>
+        <div class="team-body">
+          <div class="team-name">David Otieno</div>
+          <div class="team-role">Warehouse & Delivery</div>
+          <div class="team-bio">Manages stock integrity and coordinates all delivery drivers. Obsessed with making sure the right product arrives in perfect condition, every time.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img" style="background:var(--gold-l);">📣</div>
+        <div class="team-body">
+          <div class="team-name">Mary Njeri</div>
+          <div class="team-role">Customer Success</div>
+          <div class="team-bio">Handles all customer queries, returns, and complaints. Previously in customer service at a major Kenyan bank. Resolves issues faster than you'd believe possible.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY COVERAGE -->
+<section class="section coverage-section" id="delivery">
+  <div class="section-inner">
+    <div class="section-tag green">Where We Deliver</div>
+    <h2 class="section-h2">Our Delivery <em>Coverage</em></h2>
+    <p class="section-lead">We currently serve Nairobi and surrounding counties, with upcountry delivery available to major towns.</p>
+    <div class="coverage-grid">
+      <div class="map-placeholder">
+        <div class="map-icon">🗺️</div>
+        <div class="map-label">Delivery Coverage Map</div>
+        <div class="map-sub">Nairobi & surroundings</div>
+        <div class="map-pins">
+          <span class="map-pin">Nairobi CBD</span>
+          <span class="map-pin">Westlands</span>
+          <span class="map-pin">Kiambu</span>
+          <span class="map-pin">Thika</span>
+          <span class="map-pin">Ngong</span>
+          <span class="map-pin">Machakos</span>
+          <span class="map-pin">Nakuru</span>
+          <span class="map-pin">Mombasa</span>
+          <span class="map-pin">Kisumu</span>
+          <span class="map-pin">Eldoret</span>
+        </div>
+      </div>
+      <div>
+        <div class="zones-list">
+          <div class="zone-item">
+            <div class="zone-dot free"></div>
+            <div class="zone-info">
+              <div class="zone-name">Nairobi Metro</div>
+              <div class="zone-detail">CBD, Westlands, Kasarani, Langata, South B, Eastlands — Next business day</div>
+            </div>
+            <div class="zone-price free">Free</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-dot paid"></div>
+            <div class="zone-info">
+              <div class="zone-name">Kiambu / Ruaka</div>
+              <div class="zone-detail">Includes Ruaka, Banana, Gitaru — 1–2 days</div>
+            </div>
+            <div class="zone-price paid">KES 800</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-dot paid"></div>
+            <div class="zone-info">
+              <div class="zone-name">Thika</div>
+              <div class="zone-detail">Thika town and surroundings — 2 days</div>
+            </div>
+            <div class="zone-price paid">KES 1,200</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-dot paid"></div>
+            <div class="zone-info">
+              <div class="zone-name">Ngong / Rongai</div>
+              <div class="zone-detail">Ngong town, Rongai, Kiserian — 2 days</div>
+            </div>
+            <div class="zone-price paid">KES 1,000</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-dot regional"></div>
+            <div class="zone-info">
+              <div class="zone-name">Nakuru / Eldoret / Kisumu</div>
+              <div class="zone-detail">Major upcountry towns — 3–4 days</div>
+            </div>
+            <div class="zone-price paid">KES 2,500–3,500</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-dot regional"></div>
+            <div class="zone-info">
+              <div class="zone-name">Mombasa & Coast</div>
+              <div class="zone-detail">Mombasa, Malindi, Kilifi — 5 days</div>
+            </div>
+            <div class="zone-price paid">KES 4,500</div>
+          </div>
+        </div>
+        <p class="coverage-note">🚚 Orders above KES 50,000 qualify for free delivery to Nairobi Metro, regardless of zone. Bulk delivery for 50+ bags of cement or 100+ sheets of iron includes a crane-offload service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+
+      <!-- LEFT: CONTACT INFO -->
+      <div class="contact-info">
+        <div class="section-tag" style="background:rgba(196,80,26,.15);color:#F08050;">Get in Touch</div>
+        <h2 class="section-h2">We're Here to <em>Help</em></h2>
+        <p class="section-lead">Have a question about a product, need a bulk quotation, or want to talk through your project requirements? Reach out — we respond fast.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="c-icon" style="background:rgba(196,80,26,.15);">📞</div>
+            <div>
+              <div class="c-label">Phone & WhatsApp</div>
+              <div class="c-value"><a href="tel:+254700123456">0700 123 456</a> · Mon–Sat, 7am–7pm</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon" style="background:rgba(26,92,48,.15);">💚</div>
+            <div>
+              <div class="c-label">WhatsApp Orders</div>
+               <div class="c-value"><a href="https://wa.me/254700123456" target="_blank" rel="noreferrer" aria-label="Chat with Jengo Supplies on WhatsApp in a new tab">Chat with us on WhatsApp →</a><br><span style="font-size:13px;color:rgba(255,255,255,.4);">Send us your BQ and we'll quote within 2 hours</span></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon" style="background:rgba(212,160,23,.15);">✉️</div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-value"><a href="mailto:orders@jengosupplies.co.ke">orders@jengosupplies.co.ke</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon" style="background:rgba(196,80,26,.15);">📍</div>
+            <div>
+              <div class="c-label">Warehouse & Showroom</div>
+              <div class="c-value">Industrial Area, Nairobi<br><span style="font-size:13px;color:rgba(255,255,255,.4);">Off Enterprise Road, Nairobi · Open Mon–Sat, 7am–5pm</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="social-row" aria-label="Social platforms">
+          <div class="social-btn" role="img" aria-label="Facebook">📘</div>
+          <div class="social-btn" role="img" aria-label="Instagram">📸</div>
+          <div class="social-btn" role="img" aria-label="Twitter or X">𝕏</div>
+          <div class="social-btn" role="img" aria-label="YouTube">▶️</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: CONTACT FORM -->
+      <form class="contact-form" id="contact-form-wrap" novalidate>
+        <h3>Send Us a Message</h3>
+        <p class="sr-only" id="contact-form-note">Required fields are name, phone number, enquiry type, and message.</p>
+        <p id="contact-feedback" style="display:none;margin:0 0 14px;color:var(--clay);font-size:14px;font-weight:600;" role="alert"></p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="c-name">Name <span class="req">*</span></label>
+            <input type="text" class="form-input" id="c-name" name="name" placeholder="Your full name" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-phone">Phone <span class="req">*</span></label>
+            <input type="tel" class="form-input" id="c-phone" name="phone" placeholder="07XX XXX XXX" autocomplete="tel" inputmode="tel" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-email">Email</label>
+          <input type="email" class="form-input" id="c-email" name="email" placeholder="your@email.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-type">Enquiry Type <span class="req">*</span></label>
+          <select class="form-select" id="c-type" name="enquiry_type" required>
+            <option value="">Select a topic…</option>
+            <option value="order">Order & Delivery Question</option>
+            <option value="quote">Request a Bulk Quotation</option>
+            <option value="product">Product / Technical Question</option>
+            <option value="supplier">Become a Supplier</option>
+            <option value="return">Returns & Complaints</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="c-message">Message <span class="req">*</span></label>
+          <textarea class="form-textarea" id="c-message" name="message" placeholder="Tell us what you need — e.g. 'I need a quotation for 200 bags of cement and 150 iron sheets for delivery to Thika next week.'" required></textarea>
+        </div>
+        <button class="submit-btn" id="contact-submit" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+
+        <!-- SUCCESS STATE -->
+        <div class="submit-success" id="submit-success" role="status" aria-live="polite" tabindex="-1">
+          <div class="s-icon">✅</div>
+          <h4>Message Received!</h4>
+          <p>Thanks for reaching out. Our team will get back to you within 2 business hours via phone or email.</p>
+          <p style="margin-top:8px;font-size:13px;color:var(--clay);font-weight:600;">For urgent orders, call 0700 123 456 or WhatsApp us directly.</p>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP CTA -->
+<section class="wa-section">
+  <div class="wa-inner">
+    <h2>Need a Bulk Quote?</h2>
+    <p>Send us your Bill of Quantities on WhatsApp. We'll respond with a full itemised quotation within 2 hours — prices, availability, and delivery timelines included.</p>
+    <a href="https://wa.me/254700123456?text=Hello%20Jengo%20Supplies%2C%20I%20need%20a%20bulk%20quotation%20for%20my%20project." class="wa-btn" target="_blank" rel="noreferrer" aria-label="Send your bill of quantities to Jengo Supplies on WhatsApp in a new tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.563 4.14 1.54 5.877L.057 24l6.307-1.548A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.893 9.893 0 01-5.035-1.372l-.361-.214-3.741.919.938-3.638-.236-.374A9.894 9.894 0 012.104 12C2.104 6.53 6.53 2.104 12 2.104S21.896 6.53 21.896 12 17.47 21.896 12 21.896z"/></svg>
+      Send Your BQ on WhatsApp
+    </a>
+  </div>
+</section>
+ </main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-text">JENGO<span style="color:var(--clay)">.</span></div>
+        <p>Kenya's trusted online construction materials store. Quality products, site delivery, and M-Pesa payments — making building simpler since 2024.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html?cat=cement">Cement & Concrete</a></li>
+          <li><a href="products.html?cat=steel">Steel & Iron</a></li>
+          <li><a href="products.html?cat=roofing">Roofing</a></li>
+          <li><a href="products.html?cat=tiles">Tiles & Flooring</a></li>
+          <li><a href="products.html?cat=paint">Paint</a></li>
+          <li><a href="products.html?cat=timber">Timber</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="about.html#how">How to Order</a></li>
+          <li><a href="about.html#delivery">Delivery Info</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Bulk Orders</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html#story">Our Story</a></li>
+          <li><a href="about.html#team">Meet the Team</a></li>
+          <li><a href="about.html#values">Our Values</a></li>
+          <li><a href="about.html#contact">Contact Us</a></li>
+          <li><a href="#">Become a Supplier</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Jengo Supplies Ltd. Nairobi, Kenya. All rights reserved.</p>
+      <div class="payment-badges">
+        <div class="pay-badge mpesa">M-Pesa</div>
+        <div class="pay-badge">Visa</div>
+        <div class="pay-badge">Mastercard</div>
+        <div class="pay-badge">Bank Transfer</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="supabase-config.js"></script>
+<script type="module" src="modules/pages/about-page.js"></script>
+</body>
+</html>

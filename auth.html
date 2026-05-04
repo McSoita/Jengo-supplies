@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Jengo Supplies</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="auth-page.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="page-auth">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ann-bar">
+    Free delivery on orders over KES 50,000 within Nairobi <span>|</span> M-Pesa accepted on all orders
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">JENGO<span>.</span></div>
+          <div class="logo-sub">Construction Supplies</div>
+        </div>
+      </a>
+
+      <div class="search-bar" role="search">
+        <label class="sr-only" for="global-search-input">Search products</label>
+        <input type="text" id="global-search-input" placeholder="Search cement, tiles, iron sheets, paint..." aria-label="Search products">
+        <button class="search-btn" id="global-search-btn" type="button" aria-label="Search products">Search</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="auth.html" class="hdr-btn open-auth">
+          <span>Account</span>
+        </a>
+        <a href="cart.html" class="cart-btn">
+          Cart <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell" id="main-content">
+    <section class="auth-story">
+      <div class="story-tag">Account Access</div>
+      <h1>Track orders, save delivery details, and move faster.</h1>
+      <p>Sign in to see your current orders and delivery status, or create an account to keep your construction purchases and site details in one place.</p>
+
+      <div class="story-metrics">
+        <div class="metric-card">
+          <div class="metric-value">1</div>
+          <div class="metric-label">Place orders and view them from one dashboard</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">24/7</div>
+          <div class="metric-label">Check your account whenever you need a status update</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">KES</div>
+          <div class="metric-label">See totals, payment method, and delivery info per order</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-header">
+        <div class="auth-kicker">Jengo Account</div>
+        <h2>Sign in or create your account</h2>
+        <p>After you sign in, we'll send you to <strong id="auth-destination">account.html</strong>.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication forms">
+        <button class="auth-tab active" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="form-login" data-target="form-login">Sign In</button>
+        <button class="auth-tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="form-register" data-target="form-register">Create Account</button>
+      </div>
+
+      <div class="auth-body">
+        <form class="auth-form active" id="form-login" role="tabpanel" aria-labelledby="tab-login" aria-hidden="false">
+          <div class="form-group">
+            <label for="login-identifier">Email Address or Phone</label>
+            <input type="text" class="form-input" id="login-identifier" name="login_identifier" placeholder="your@email.com or 07XX XXX XXX" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" class="form-input" id="login-password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="auth-btn">Secure Sign In</button>
+          <p class="auth-note">Use the same email you registered with. Older accounts can also sign in with phone number and password.</p>
+        </form>
+
+        <form class="auth-form" id="form-register" role="tabpanel" aria-labelledby="tab-register" aria-hidden="true" hidden>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="register-first-name">First Name</label>
+              <input type="text" class="form-input" id="register-first-name" name="first_name" placeholder="Kamau" required autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label for="register-last-name">Last Name</label>
+              <input type="text" class="form-input" id="register-last-name" name="last_name" placeholder="Njoroge" required autocomplete="family-name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="register-email">Email Address</label>
+            <input type="email" class="form-input" id="register-email" name="email" placeholder="your@email.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="register-phone">Phone Number</label>
+            <input type="tel" class="form-input" id="register-phone" name="phone" placeholder="07XX XXX XXX" required autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <input type="password" class="form-input" id="register-password" name="password" placeholder="Create a password" required autocomplete="new-password">
+          </div>
+          <button type="submit" class="auth-btn">Create Account</button>
+          <p class="auth-note">You'll use this account to view order history and delivery progress.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-bottom-only">
+      <p>&copy; 2024 Jengo Supplies Ltd. Nairobi, Kenya.</p>
+      <div class="payment-badges">
+        <div class="pay-badge">M-Pesa</div>
+        <div class="pay-badge">Visa</div>
+        <div class="pay-badge">Mastercard</div>
+        <div class="pay-badge">Bank Transfer</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cart-manager.js"></script>
+  <script src="supabase-config.js"></script>
+</body>
+
+</html>
