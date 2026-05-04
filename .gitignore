@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.local
+.env.*
+!.env.example
+data/mpesa-transactions.json
+data/payment-attempts.local.json

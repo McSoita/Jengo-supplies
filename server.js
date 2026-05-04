@@ -4,6 +4,8 @@ const express = require('express');
 const dotenv = require('dotenv');
 const legacyCatalog = require('./legacy-catalog.js');
 
+// Keep committed env files safe and let developers store real secrets in .env.local.
+dotenv.config({ path: path.join(__dirname, '.env.local') });
 dotenv.config();
 
 const app = express();
@@ -11,8 +13,8 @@ const ROOT_DIR = __dirname;
 
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_BASE_URL = String(process.env.PUBLIC_BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://iagpnwfqsuxbimooqrtr.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_1yzXdjcBKIK0Wh3hM0G8AA_xEmPSizK';
+const SUPABASE_URL = process.env.SUPABASE_URL || '';
+const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || '';
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const CORS_ALLOWED_ORIGINS = String(process.env.CORS_ALLOWED_ORIGINS || '')
   .split(',')
@@ -2885,7 +2887,7 @@ if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Jengo server running on ${PUBLIC_BASE_URL}`);
     if (!SUPABASE_SERVICE_ROLE_KEY) {
-      console.warn('Warning: SUPABASE_SERVICE_ROLE_KEY is missing in .env. Set it in .env, not .env.example, or admin Supabase features will fail.');
+      console.warn('Warning: SUPABASE_SERVICE_ROLE_KEY is missing. Set it in .env.local for local development or in your server environment for deployments.');
     }
     console.log(`Daraja environment: ${DARAJA_ENVIRONMENT}`);
     console.log(`Daraja configured: ${hasDarajaCredentials() ? 'yes' : 'no'}`);
