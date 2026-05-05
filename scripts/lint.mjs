@@ -22,6 +22,21 @@ const checks = [
     file: 'admin.html',
     pattern: /legacy-catalog\.js/i,
     message: 'admin.html should not depend on the legacy catalog bundle.'
+  },
+  {
+    file: 'server.js',
+    pattern: /const SUPABASE_PUBLISHABLE_KEY = process\.env\.SUPABASE_PUBLISHABLE_KEY\s*\|\|\s*['"][^'"]+['"]/,
+    message: 'server.js should not hardcode a Supabase publishable key fallback.'
+  },
+  {
+    file: 'server.js',
+    pattern: /app\.get\('\/api\/health'[\s\S]*?(commerceAdminConfigured|darajaEnvironment|callbackUrl)\s*:/,
+    message: '/api/health should not expose deployment or internal payment configuration.'
+  },
+  {
+    file: 'server.js',
+    pattern: /app\.get\('\/api\/config'[\s\S]*?(paymentProvider|commerceConfigured|commerceAdminConfigured|darajaConfigured|darajaEnvironment|callbackUrl|shortcode|publicBaseUrl)\s*:/,
+    message: '/api/config should only expose the browser-safe Supabase client configuration.'
   }
 ];
 

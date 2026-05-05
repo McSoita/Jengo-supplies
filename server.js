@@ -2647,28 +2647,16 @@ app.put('/api/admin/settings', async (req, res) => {
 app.get('/api/health', (_req, res) => {
   toJsonResponse(res, 200, {
     ok: true,
-    serverTime: new Date().toISOString(),
     commerceConfigured: hasSupabaseCommerceAccess(),
-    commerceAdminConfigured: hasSupabaseAdmin(),
-    darajaConfigured: hasDarajaCredentials(),
-    darajaEnvironment: DARAJA_ENVIRONMENT,
-    callbackUrl: CALLBACK_URL
+    darajaConfigured: hasDarajaCredentials()
   });
 });
 
 app.get('/api/config', (_req, res) => {
   toJsonResponse(res, 200, {
     ok: true,
-    paymentProvider: 'daraja',
-    commerceConfigured: hasSupabaseCommerceAccess(),
-    commerceAdminConfigured: hasSupabaseAdmin(),
     supabaseUrl: SUPABASE_URL || null,
-    supabasePublishableKey: SUPABASE_PUBLISHABLE_KEY || null,
-    darajaConfigured: hasDarajaCredentials(),
-    darajaEnvironment: DARAJA_ENVIRONMENT,
-    callbackUrl: CALLBACK_URL,
-    shortcode: DARAJA_SHORTCODE,
-    publicBaseUrl: PUBLIC_BASE_URL
+    supabasePublishableKey: SUPABASE_PUBLISHABLE_KEY || null
   });
 });
 
