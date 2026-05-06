@@ -34,6 +34,7 @@ function assertExists(file) {
   'checkout-page.css',
   'auth-page.css',
   'legacy-catalog.js',
+  'supabase-account-setup.sql',
   'supabase/migrations/202605020001_payment_attempts.sql'
 ].forEach(assertExists);
 

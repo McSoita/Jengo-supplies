@@ -645,7 +645,7 @@
     dom.setupBanner.classList.remove('hidden');
     dom.setupBanner.innerHTML = `
       <strong>Admin schema setup is incomplete.</strong>
-      Apply <code>supabase-admin-setup.sql</code> in the Supabase SQL Editor, then promote your admin user with
+      Apply <code>supabase-account-setup.sql</code> in the Supabase SQL Editor, then promote your admin user with
       <code>update public.profiles set is_admin = true where email = 'admin@example.com';</code>.
       Missing resources: ${escapeHtml(state.schemaIssues.join(', '))}.
     `;

@@ -837,7 +837,7 @@
           <div class="overview-note">Apply the SQL file in this repo so orders and profiles can be stored safely in Supabase.</div>
         </div>
       `;
-      dom.ordersContainer.innerHTML = '<div class="empty-panel">Could not load orders yet. Apply the SQL setup file and confirm the orders and order_items tables exist.</div>';
+      dom.ordersContainer.innerHTML = '<div class="empty-panel">Could not load orders yet. Apply supabase-account-setup.sql and confirm the orders and order_items tables exist.</div>';
       dom.addressesContainer.innerHTML = '<div class="empty-panel" style="grid-column: 1 / -1;">Addresses will appear here after the database setup is complete.</div>';
       updateToolbar();
     }
