@@ -1,5 +1,10 @@
 create extension if not exists pgcrypto;
 
+-- Older projects may already have these function signatures with different
+-- parameter names. Dropping them first keeps this setup script rerunnable.
+drop function if exists public.owns_order(uuid, uuid) cascade;
+drop function if exists public.is_admin_user(uuid) cascade;
+
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
